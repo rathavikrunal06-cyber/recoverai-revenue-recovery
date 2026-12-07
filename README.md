@@ -1,6 +1,6 @@
 # RecoverAI — Revenue Recovery & Smart Dunning Engine
 
-**Razorpay AI Buildathon · Track 03 — AI Revenue Recovery**
+
 
 RecoverAI turns a failed-payment signal into a bounded recovery workflow. It classifies the failure, selects a recovery route, applies customer-protection guardrails, and preserves a transaction-level audit trail.
 
