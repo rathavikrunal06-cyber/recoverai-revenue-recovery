@@ -18,25 +18,6 @@ Payment failures, checkout drop-offs, mandate bounces, and overdue collections a
 4. **Recover or stop:** simulate a recovery outcome, or stop/escalate safely when confidence or eligibility is insufficient.
 5. **Audit:** show the decision, guardrails, action payload, and final status for every event.
 
-## Judge demo script (5 minutes)
-
-1. Start with the dashboard and explain that each record is synthetic.
-2. Trigger the **HDFC netbanking outage** preset. Show failure diagnosis, UPI fallback, the anti-double-charge check, and its audit log.
-3. Trigger the **subscription mandate bounce** preset. Show why the engine schedules a salary-window retry rather than repeatedly retrying immediately.
-4. Trigger an anomaly or low-confidence case. Show the safe fallback / human-override path.
-5. Run a batch and export its audit report. Compare only factual outcomes from an assigned policy bucket using `src/utils/recoveryPolicyEvaluation.ts`; do not present simulated or counterfactual results as live merchant performance.
-
-## Evaluation protocol
-
-The added policy evaluator intentionally measures only **observed outcomes**. A record is assigned to either a candidate policy or a static baseline before execution; the evaluator then reports:
-
-- eligible and stopped records;
-- recovery rate by count and by GMV;
-- recovered and failed GMV;
-- average direct recovery cost; and
-- channel-level outcomes.
-
-This prevents a common evaluation error: attributing a recovery to a policy that was never actually used. For a valid comparison, keep the same event window and eligibility rules for both cohorts, record one outcome per event, and publish the exception list alongside aggregate metrics.
 
 ## Run locally
 
@@ -70,10 +51,3 @@ npm start
 - `src/utils/recoveryPolicyEvaluation.ts` — factual policy-evaluation utility for batch evidence.
 - `src/utils/piiMasker.ts` and `src/utils/exportReports.ts` — export and masking helpers.
 
-## Submission checklist
-
-- [ ] Public repository with this README
-- [ ] 5-minute narrated demo video
-- [ ] Architecture diagram showing webhook → decision → guardrails → action → audit
-- [ ] Batch evidence with the cohort definition, metrics, and exception list
-- [ ] Clear statement that all data and payment actions in the demo are synthetic/simulated
